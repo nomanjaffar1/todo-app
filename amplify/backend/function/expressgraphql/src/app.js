@@ -51,6 +51,7 @@ return result.Attributes;
 };
 const server = new ApolloServer({ typeDefs, resolvers });
 app.use(cors());
+app.use(express.json());
 const startServer = async () => {
 await server.start();
 app.use('/graphql', expressMiddleware(server));

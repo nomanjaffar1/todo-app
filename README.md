@@ -29,15 +29,61 @@ Your app is ready to be deployed!
 
 See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+### `npm run lint`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Runs ESLint to perform static code analysis on the src directory.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## DevSecOps Practices
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+This project integrates security into the development pipeline to catch problems early.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Static Code Analysis
+- ESLint is configured for code quality checks
+- Run `npm run lint` to check for issues
+
+### Dependency Scanning
+- npm audit is run during build to check for vulnerabilities
+- Configured in amplify.yml preBuild phase
+
+### Security Headers
+To add security headers in AWS Amplify Console:
+1. Go to your Amplify app in AWS Console
+2. Navigate to Hosting → Custom headers
+3. Add the following JSON configuration:
+
+```json
+[{
+  "pattern": "**/*",
+  "headers": [
+    { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+    { "key": "X-Content-Type-Options", "value": "nosniff" },
+    { "key": "X-Frame-Options", "value": "DENY" }
+  ]
+}]
+```
+
+These headers provide protection against:
+- **Strict-Transport-Security**: Forces HTTPS connections
+- **X-Content-Type-Options**: Prevents MIME type sniffing attacks  
+- **X-Frame-Options**: Prevents clickjacking via iframes
+
+### Infrastructure Security
+- AWS Amplify automatically creates least-privilege IAM roles for Lambda functions
+- API Gateway can be protected with AWS WAF for additional security layers
+- All data is encrypted in transit and at rest
+
+## Deployment
+
+This app is configured for deployment on AWS Amplify with the following DevSecOps practices:
+
+1. **Static Code Analysis**: ESLint runs during build to catch code quality issues
+2. **Dependency Scanning**: npm audit checks for known vulnerabilities
+3. **Automated Builds**: Amplify builds the app with security checks in place
+
+To deploy:
+1. Push code to your Git repository
+2. Amplify will automatically build and deploy
+3. Add security headers in Amplify Console as described above
 
 ## Learn More
 
