@@ -18,7 +18,7 @@
       "function": {
         "expressgraphql": {
           "deploymentBucketName": "amplify-todoapp-dev-30db6-deployment",
-          "s3Key": "amplify-builds/expressgraphql-614c79656b522f585235-build.zip"
+          "s3Key": "amplify-builds/expressgraphql-594b426959457a6e7a2b-build.zip"
         }
       },
       "storage": {
