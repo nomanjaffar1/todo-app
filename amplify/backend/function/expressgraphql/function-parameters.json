@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "auth": {
+      "todoapp56200232": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ]
+    },
+    "storage": {
+      "todotable": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ]
+    }
+  },
+  "lambdaLayers": []
+}
